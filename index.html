@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=50.0"/>
+  <title>MERAKI Engineering Services</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Helveti', Helvetica;
+      background:#cacaca;
+      color:#000000;
+      line-height:1.7;
+    }
+
+    header{
+      background:linear-gradient(rgba(117, 117, 117, 0.55), rgba(0,0,0,0.55)),
+      url(img/Background.jpg) center/cover;
+      height: 1000px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:rgb(0, 0, 0);
+      padding:20px;
+    }
+
+    .hero-content{
+      max-width:800px;
+    }
+
+    .hero-content h1{
+      font-family:'Playfair Display', serif;
+      font-size:4rem;
+      margin-bottom:20px;
+      letter-spacing:2px;
+    }
+
+    .hero-content p{
+      font-size:1.5rem;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:#ffffff;
+      color:rgb(0, 0, 0);
+      text-decoration:none;
+      border-radius:30px;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .btn:hover{
+      background:#ffffff;
+      transform:translateY(-3px);
+    }
+
+    nav{
+      background:rgb(0, 0, 0);
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:999;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    nav h2{
+      font-family:'Playfair Display', serif;
+      color:#000000;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#000000;
+      font: weight 1000px;;
+    }
+
+    .section{
+      padding:60px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-family:'Playfair Display', serif;
+      font-size:5rem;
+      color:#000000;
+      margin-bottom:15px;
+    }
+
+    .section-title h3{
+      font-family:'Playfair Display', serif;
+      font-size:2rem;
+      color:#000000;
+      max-width:auto;
+      margin:auto;
+    }
+
+    .section-title p{
+      font-family:'Playfair Display', serif;
+      font-size:2rem;
+      color:#000000;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .blog-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .blog-card{
+      background:rgb(0, 0, 0);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 8px 25px rgba(48, 48, 48, 0.08);
+      transition:0.3s;
+    }
+
+    .blog-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .blog-card img{
+      width:100%;
+      height:600px;
+      object-fit:cover;
+    }
+
+    .blog-content{
+      padding:25px;
+    }
+
+    .blog-content h3{
+      font-family:'Playfair Display', Helvetica;
+      font-size:5rem;
+      margin-bottom:30px;
+      color:#ffffff;
+    }
+
+    .blog-content p{
+      color:#646464;
+      margin-bottom:20px;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#ffffff;
+      color:#000000;
+      padding:6px 14px;
+      border-radius:20px;
+      font-size:0.8rem;
+      margin-bottom:15px;
+    }
+
+    .brochure-section{
+      background:white;
+      border-radius:25px;
+      padding:60px;
+      margin-top:70px;
+      box-shadow:0 10px 35px rgba(0,0,0,0.07);
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .brochure-section img{
+      width:100%;
+      border-radius:20px;
+      object-fit:cover;
+      height:450px;
+    }
+
+    .brochure-content h2{
+      font-family:'Playfair Display', serif;
+      font-size:2.5rem;
+      color:#8a6420;
+      margin-bottom:20px;
+    }
+
+    .brochure-content p{
+      margin-bottom:20px;
+      color:#555;
+    }
+
+    .features{
+      margin-top:20px;
+    }
+
+    .features li{
+      margin-bottom:12px;
+      list-style:none;
+      position:relative;
+      padding-left:28px;
+    }
+
+    .features li::before{
+      content:"✓";
+      position:absolute;
+      left:0;
+      color:#c89b3c;
+      font-weight:bold;
+    }
+
+    .testimonial{
+      margin-top:80px;
+      text-align:center;
+      background:#000000;
+      color:white;
+      padding:70px 20px;
+      border-radius:25px;
+    }
+
+    .testimonial h2{
+      font-family:'Playfair Display', serif;
+      margin-bottom:25px;
+      font-size:2.5rem;
+    }
+
+    .testimonial p{
+      max-width:800px;
+      margin:auto;
+      font-size:1.1rem;
+      line-height:1.9;
+    }
+
+    footer{
+      margin-top:80px;
+      background:#000000;
+      color:white;
+      text-align:center;
+      padding:40px 20px;
+    }
+
+    footer h3{
+      font-family:'Playfair Display', serif;
+      margin-bottom:10px;
+    }
+
+    @media(max-width:900px){
+
+      .hero-content h1{
+        font-size:2.8rem;
+      }
+
+      .brochure-section{
+        grid-template-columns:1fr;
+        padding:35px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <h2><img src="img/1.jpg" alt="logo" height="100px"></h2>
+
+    <ul>
+      <li><a href="index.html"class="btn">Home</a></li>
+      <li><a href="Contacts.html" class="btn">Contacts</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header>
+    <div class="hero-content">
+      <h1>WHO ARE WE</h1>
+      <p>
+        A group of registered engineers dedicated to delivering tailored solutions that drive efficiency and excellence. Our team of skilled and technical personnel leverages industry expertise to tackle complex challenges across various sectors. 
+
+Whether you need supplies, design, implementation, or project management, we are committed to exceeding your expectations and achieving outstanding results.
+
+
+      <h2>
+        <div class="image-container" style="display: flex; justify-content: center; align-items: center;">
+        <img src="img/Standard Process.jpg" alt="First picture" height="500px" >
+        <img src="img/Mission Vision.jpg" alt="Second picture" height="500px">
+        </div>
+        <style>
+        .image-container{display: flex; gap: 100px;}
+        </style>
+      </h2>
+      </p>
+    </div>
+  </header>
+
+  <!-- Blog Section 1-->
+  <section class="section">
+    <div class="section-title";>
+      <h2>Registered Permits</h2>
+      <p>
+        See registered permits and certifications of MERAKI Engineering Services
+      </p>
+      <h3>
+      <div class="blog-card">
+        <div class="blog-content">
+        <div class="image-container" style="display: flex; justify-content: center; align-items: center;">
+        <img src="img/DTI.jpg" alt="First picture" height="500px" >
+        <img src="img/BIR - COR.jpg" alt="Second picture" height="500px">
+        <img src="img/PCAB.jpg" alt="Third picture" height="500px">
+        <img src="img/Business Permit.jpg" alt="Fourth picture" height="500px">
+        </div>
+        <style>
+        .image-container{display: flex; gap: 50px;}
+        </style>
+        </div>
+      </div>
+      </h3>
+    </div>
+ <!-- Blog Section 2-->
+    <div class="section-title">
+      <h2>SERVICES and FINISHED PROJECTS</h2>
+      <p>
+        Explore our latest offers and services covered by MERAKI Engineering Services
+      </p>
+
+    </div>
+
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-content">
+          <h3>Services Offered</h3>
+          <a href="Services Offered.html" class="btn">Read More</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-content">
+          <h3>Finished Projects</h3>
+          <a href="Finished Project.html" class="btn">Read More</a>
+	      </div>
+      </div>
+    </div>
+
+    <!-- Brochure Style Section -->
+    <div class="brochure-section">
+
+      <img src="img/2.jpg" alt="Logo 2">
+
+      <div class="brochure-content">
+
+        <h2>Premium Brochure Experience</h2>
+
+        <p>
+          Designed with an elegant magazine-inspired layout,
+          this page creates a premium reading experience ideal for
+          product marketing, storytelling, and luxury branding.
+        </p>
+
+        <p>
+          The combination of large imagery, editorial typography,
+          and brochure sections helps guide customers naturally
+          toward your products and services.
+        </p>
+
+        <ul class="features">
+          <li>Elegant brochure-style presentation</li>
+          <li>Luxury-inspired typography</li>
+          <li>Responsive mobile-friendly layout</li>
+          <li>Perfect for sales and marketing</li>
+          <li>Modern visual storytelling</li>
+        </ul>
+        <br>
+      </div>
+    </div>
+
+    <!-- Testimonial -->
+    <div class="testimonial">
+
+      <h2>What Our Clients Say</h2>
+
+      <p>
+        “This brochure-style website completely transformed our online branding.
+        The elegant layout and modern presentation helped us attract more customers
+        and improve our sales conversions significantly.”
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h3><img src="img/2.jpg" alt="logo" height="100px"> 
+    </h3>
+
+  </footer>
+
+</body>
+</html>
